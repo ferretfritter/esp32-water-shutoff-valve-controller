@@ -140,7 +140,7 @@ Used for a new board and after a Wi-Fi reset:
 2. The setup page should open by itself. If not, go to `http://192.168.4.1`.
 3. Choose your network and enter its password.
 
-The hotspot also appears if the board cannot reach its saved network. In that case it is protected with `valve_ap_password` from your `secrets.yaml`.
+The hotspot only appears on a new board or after a Wi-Fi reset. If your Wi-Fi goes down, the board keeps trying to reconnect on its own.
 
 ## Home Assistant entities
 

@@ -65,8 +65,8 @@
 # WI-FI
 #   The network is not in this file. It is entered through the setup hotspot and
 #   stored on the board, so it survives firmware updates and can be reset.
-#   On a new board or after a reset the hotspot has no password. If a saved network
-#   cannot be reached, the hotspot also appears, but then with valve_ap_password.
+#   The hotspot has no password and only appears on a new board or after a reset,
+#   never because the Wi-Fi is down: the board then just keeps trying to reconnect.
 #
 # PANEL LIGHTS
 #   Solid = verified and powered
@@ -113,17 +113,7 @@ esphome:
   name: ${name}
   friendly_name: ${friendly_name}
   on_boot:
-  # Before Wi-Fi starts: with no saved network, the setup hotspot has no password.
-  - priority: 600
-    then:
-      - lambda: |-
-          wifi::SavedWifiSettings saved{};
-          if (global_preferences->load_from_key(88491487UL, (uint8_t *) &saved, sizeof(saved))) return;
-          auto ap = wifi::global_wifi_component->get_ap();
-          id(hotspot_password) = ap.get_password().c_str();
-          ap.set_password("");
-          wifi::global_wifi_component->set_ap(ap);
-  - priority: -100
+    priority: -100
     then:
       - component.update: position_sensor
       - component.update: valve_cycles
@@ -158,16 +148,9 @@ ota:
 
 wifi:
   reboot_timeout: 0s   # no ssid here on purpose: see WI-FI at the top
-  on_connect:          # a network is saved now, so the hotspot gets its password back
-    - lambda: |-
-        if (id(hotspot_password).empty()) return;
-        auto ap = wifi::global_wifi_component->get_ap();
-        ap.set_password(id(hotspot_password).c_str());
-        wifi::global_wifi_component->set_ap(ap);
-        id(hotspot_password).clear();
   ap:
     ssid: "Water Valve Fallback"
-    password: !secret valve_ap_password
+    ap_timeout: 0s   # never opens because Wi-Fi is down, only with no saved network
 
 captive_portal:
 
@@ -213,9 +196,6 @@ globals:
     type: bool
     restore_value: false
     initial_value: 'false'
-  - id: hotspot_password   # kept here while the hotspot is open
-    type: std::string
-    restore_value: false
   - id: off_pressed_at     # when WATER OFF was last pressed
     type: uint32_t
     restore_value: false
