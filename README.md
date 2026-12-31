@@ -31,7 +31,7 @@ The valve's cable ends in a **6-pin JST XH 2.54 mm female** connector. Pin 1 is 
 | 5 | Brown | Signal common | Board GND |
 | 6 | Blue | Open signal: joins brown when fully open | GPIO21 |
 
-The signals only work while the valve has power. Never put 24 V on pins 4 to 6; they go to the ESP32.
+The signals only work while the valve has power.
 
 This is the order on one 7388598 valve, so check the wire colors on yours before applying power. The firmware calls the pink wire "red".
 
