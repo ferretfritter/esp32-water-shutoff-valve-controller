@@ -87,5 +87,5 @@
 <rect x="520" y="227" width="26" height="26" rx="5" fill="#7b4a2b" stroke="#2b2a27"/><text x="533" y="246" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">5</text><text x="560" y="246" font-size="17" font-weight="700" fill="#1f2328">Brown</text><text x="632" y="246" font-size="17" fill="#1f2328">Signal Common</text>
 <rect x="520" y="259" width="26" height="26" rx="5" fill="#1f6fd1" stroke="#2b2a27"/><text x="533" y="278" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">6</text><text x="560" y="278" font-size="17" font-weight="700" fill="#1f2328">Blue</text><text x="632" y="278" font-size="17" fill="#1f2328">Open Signal</text>
 </g>
-<text x="487" y="782" font-size="17" font-weight="700" fill="#1f2328">Mating 6-pin header</text><text x="487" y="804" font-size="16" fill="#59636e">male pins</text>
+<text x="487" y="782" font-size="17" font-weight="700" fill="#1f2328">Mating 6-pin header</text>
 </svg>
