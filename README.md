@@ -8,6 +8,21 @@ ESPHome firmware for a motorized main water shut-off valve, with live position f
 
 > **Use at your own risk.** This is a personal project, not a certified safety device. Test it with your own valve before you connect it to a water supply, and keep a manual shutoff within reach.
 
+## The valve
+
+<img src="images/valve-label.jpg" alt="Top of the blue KLD20 valve actuator, showing the rating label, the position window with its red line, and the manual knob" width="300">
+
+| From the label | |
+|---|---|
+| Model | KLD20 |
+| Wiring | BD3O |
+| Rated voltage | AC/DC 24 V |
+| Power | 4 W |
+| Enclosure | IP67 |
+| Time | 5 s |
+
+The red line in the window shows the position: as the sticker shows, a horizontal line is open and a vertical line is closed.
+
 ## How it works
 
 - **Power stays on at both ends.** The valve's position signals only exist while it has power, so the firmware holds power after a verified move and watches the position live.
