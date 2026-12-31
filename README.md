@@ -104,7 +104,7 @@ The button lights run on 12-24V, so the ESP32 switches each one through a transi
 | Open the valve | Hold the open switch until the valve starts to move, about 2s |
 | Close the valve | Press the close switch once |
 | Regain control after manual operation | Same as above, for the position you want |
-| Reset Wi-Fi | Hold both switches for 10s, until both lights turn solid |
+| Reset Wi-Fi | Hold both switches for 10s. The lights alternate, then both turn solid when the reset starts |
 
 A Wi-Fi reset makes the board forget its network and restart with its setup hotspot. The valve does not move while both switches are held, and the Cycles count is kept. To enter the new network, see [Wi-Fi setup](#wi-fi-setup).
 
@@ -115,6 +115,7 @@ What the lights show:
 | Solid | Position verified and valve powered |
 | Breathing, one light | Valve is opening (green) or closing (red) |
 | Breathing, both lights | Checking the position after a restart |
+| Alternating between the two lights | Both switches held: Wi-Fi reset counting down |
 | Fast blinking, both lights | Error: position unknown, regain control |
 
 ## Install

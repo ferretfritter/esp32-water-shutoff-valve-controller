@@ -59,7 +59,7 @@
 #   Close: press WATER OFF once
 #   Both also regain control when the position is unknown.
 #   Wi-Fi reset: hold both for wifi_reset_time. The valve does not move while both
-#   are held. Both lights turn solid, the saved Wi-Fi is forgotten and the board
+#   are held. The lights alternate, then both turn solid, the saved Wi-Fi is forgotten and the board
 #   restarts with its setup hotspot. Cycles and Travel Time are kept.
 #
 # WI-FI
@@ -72,6 +72,7 @@
 #   Solid = verified and powered
 #   Breathing = moving (that direction's light), or both while the position is
 #   checked after a restart
+#   Alternating = both switches held, Wi-Fi reset counting down
 #   Both blinking fast = error: position unknown, press a button to regain control
 # =============================================================================
 
@@ -423,6 +424,10 @@ interval:
           float green = 0.0f, red = 0.0f;
           if (id(wifi_reset).is_running()) {
             green = red = 1.0f;
+          } else if (id(wifi_reset_hold).is_running()) {   // both switches held: wig-wag
+            const bool left = ((t / 250) % 2) == 0;
+            green = left ? 1.0f : 0.0f;
+            red = left ? 0.0f : 1.0f;
           } else if (is_moving) {
             (id(target_open) ? green : red) = breath;
           } else if (checking) {
