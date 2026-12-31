@@ -10,7 +10,7 @@ ESPHome firmware for a motorized main water shut-off valve, with live position f
 
 ## The valve
 
-<img src="images/valve-label.jpg" alt="Top of the blue KLD20 valve actuator, showing the rating label, the position window with its red line, and the manual knob" width="300">
+<img src="images/valve-kld20.jpg" alt="Top of the blue KLD20 valve actuator, showing the rating label, the position window with its red line, and the manual knob" width="300">
 
 | From the label | |
 |---|---|
