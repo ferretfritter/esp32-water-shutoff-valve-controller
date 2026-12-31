@@ -34,7 +34,7 @@ The red line in the window shows the position: as the sticker shows, a horizonta
 
 ## The board
 
-<img src="images/relay-board.jpg" alt="ESP32 relay board with an ESP32-WROOM-32E module, four blue relays, and green screw terminals along the top and bottom" width="500">
+<img src="images/relay-board-full.jpg" alt="ESP32 relay board with an ESP32-WROOM-32E module, four blue relays, and green screw terminals along the top and bottom" width="500">
 
 ESP32_Relay_X4, with an ESP32-WROOM-32E module and four relays. The 24V supply goes to the top terminals marked **7-30V** (+) and **GND** (−). The relay terminals are along the bottom, with relay 1 on the left.
 
