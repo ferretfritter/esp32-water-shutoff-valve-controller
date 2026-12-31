@@ -25,7 +25,7 @@
 #   Panel (optional; everything works without it):
 #   WATER ON button  -> GPIO18 and GND
 #   WATER OFF button -> GPIO22 and GND
-#   Button lights (12-24V), each through a 2N2222 NPN transistor:
+#   Button lights (12-24V), each through a 2N3904 NPN transistor:
 #     light +  -> 24V + after the 1 A fuse      light - -> collector
 #     base     -> 1 kOhm resistor -> GPIO16 (ON light) or GPIO17 (OFF light)
 #     emitter  -> board GND

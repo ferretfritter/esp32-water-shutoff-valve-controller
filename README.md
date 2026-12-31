@@ -39,7 +39,7 @@ ESP32_Relay_X4, with an ESP32-WROOM-32E module and four relays. The 24V supply g
 | Red button (Closed) | [16mm Thin Momentary Push Button Switch, 12V-24V DC, IP67, 50mA, Red, 3-pack](https://www.amazon.com/dp/B0HM32BQZ8) |
 | 24 VDC power supply | [24V Power Adapter Compatible with Shark HP071 & HP072 Series Air Purifiers](https://www.amazon.com/dp/B0HH8YB672) |
 | DC input jack | [5.5 x 2.1mm DC Power Jack, Threaded Female Panel Mount, with Cover Cap, 6 sets (OLA012)](https://www.amazon.com/dp/B0D9B7WR23) |
-| 2 transistors, for the button lights | 2N2222 NPN |
+| 2 transistors, for the button lights | 2N3904 NPN |
 | 2 resistors, for the button lights | 1 kΩ, 1/4W |
 
 ## How it works
@@ -97,7 +97,7 @@ The button lights run on 12-24V, so the ESP32 switches each one through a transi
 | Transistor base | GPIO16, through a 1 kΩ resistor | GPIO17, through a 1 kΩ resistor |
 | Transistor emitter | Board GND | Board GND |
 
-The order of a 2N2222's legs varies by manufacturer, so check its datasheet.
+2N3904 legs, with the flat side facing you and the legs pointing down, left to right: emitter, base, collector.
 
 ## Install
 
