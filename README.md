@@ -24,8 +24,8 @@ ESPHome firmware for a motorized main water shut-off valve, with live position f
 ## The valve
 
 <p>
-  <img src="images/valve-kld20-full.png" alt="Top of the blue KLD20 valve actuator, showing the rating label, the position window with its red line, and the manual knob" width="41%">
-  <img src="images/valve-connector-full.svg" alt="Valve connector pinout: pin 1, at the notched end, is pink, then green, black, yellow, brown and blue" width="56.76%">
+  <a href="images/valve-kld20-full.png?raw=true"><img src="images/valve-kld20-full.png" alt="Top of the blue KLD20 valve actuator, showing the rating label, the position window with its red line, and the manual knob" width="41%"></a>
+  <a href="images/valve-connector-full.svg?raw=true"><img src="images/valve-connector-full.svg" alt="Valve connector pinout: pin 1, at the notched end, is pink, then green, black, yellow, brown and blue" width="56.76%"></a>
 </p>
 
 This is a motor-operated valve, so if the power fails it stays in its last position. Internal limit switches cut power to the motor at each end, which makes it safe to leave power applied all the time. The open and closed signals from those switches only work while the valve has power.
@@ -34,7 +34,7 @@ The red line in the window shows the position: as the sticker shows, a horizonta
 
 ## The board
 
-<img src="images/relay-board-full.jpg" alt="ESP32 relay board with an ESP32-WROOM-32E module, four blue relays, and green screw terminals along the top and bottom" width="500">
+<a href="images/relay-board-full.jpg?raw=true"><img src="images/relay-board-full.jpg" alt="ESP32 relay board with an ESP32-WROOM-32E module, four blue relays, and green screw terminals along the top and bottom" width="500"></a>
 
 ESP32_Relay_X4, with an ESP32-WROOM-32E module and four relays. The 24V supply goes to the top terminals marked **7-30V** (+) and **GND** (−). The relay terminals are along the bottom, with relay 1 on the left.
 
