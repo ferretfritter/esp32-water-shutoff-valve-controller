@@ -34,6 +34,8 @@ Position feedback also comes from the limit switches and is only available while
 
 The position window shows the valve state without power: a horizontal red line is open, a vertical red line is closed.
 
+If power is lost, the valve can be operated manually by pulling the knob out and rotating it. Full travel is about 25 turns with minimal resistance. The limit switches are electronic only and there are no physical stops, so use the position window to tell when the valve is fully open or closed. After manual operation, the valve must be cycled electronically before the signal outputs work again.
+
 ## The board
 
 <a href="images/relay-board-full.jpg?raw=true"><img src="images/relay-board-full.jpg" alt="ESP32 relay board with an ESP32-WROOM-32E module, four blue relays, and green screw terminals along the top and bottom" width="500"></a>
