@@ -29,6 +29,15 @@ The red line in the window shows the position: as the sticker shows, a horizonta
 
 ESP32_Relay_X4, with an ESP32-WROOM-32E module and four relays. The 24 V supply goes to the top terminals marked **7-30V** (+) and **GND** (−). The relay terminals are along the bottom, with relay 1 on the left.
 
+## Parts list
+
+| Part | Product used |
+|---|---|
+| ESP32 development board | [AC/DC Power Supply ESP32 Development Board, 4-Channel 5V Relay Module, 32E, AC 90-250V / DC 7-30V](https://www.amazon.com/dp/B0DCZ549VQ) |
+| Green button (Open) | [16mm Thin Momentary Push Button Switch, 12V-24V DC, IP67, 50mA, Green, 3-pack](https://www.amazon.com/dp/B0HM33FK84) |
+| Red button (Closed) | [16mm Thin Momentary Push Button Switch, 12V-24V DC, IP67, 50mA, Red, 3-pack](https://www.amazon.com/dp/B0HM32BQZ8) |
+| 24 VDC power supply | [24V Power Adapter Compatible with Shark HP071 & HP072 Series Air Purifiers](https://www.amazon.com/dp/B0HH8YB672) |
+
 ## How it works
 
 - **Power stays on at both ends.** The valve's position signals only exist while it has power, so the firmware holds power after a verified move and watches the position live.
