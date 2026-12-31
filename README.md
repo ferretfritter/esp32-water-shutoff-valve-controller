@@ -97,6 +97,15 @@ The button lights run on 12-24V, so the ESP32 switches each one through a transi
 
 2N3904 legs, with the flat side facing you and the legs pointing down, left to right: emitter, base, collector.
 
+What the lights show:
+
+| Light | Meaning |
+|---|---|
+| Solid | Position verified and valve powered |
+| Breathing, one light | Valve is opening (green) or closing (red) |
+| Breathing, both lights | Checking the position after a restart |
+| Fast blinking, both lights | Error: position unknown, regain control |
+
 ## Install
 
 1. Copy `secrets.example.yaml` to `secrets.yaml` and fill in your own values.

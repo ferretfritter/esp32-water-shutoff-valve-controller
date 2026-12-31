@@ -55,8 +55,10 @@
 #   "Regain Electronic Control - Close" instead of closing the valve entity.
 #
 # PANEL LIGHTS
-#   Solid = verified and powered    Slow blink = moving
-#   Both flashing fast = position unknown, press a button to regain control
+#   Solid = verified and powered
+#   Breathing = moving (that direction's light), or both while the position is
+#   checked after a restart
+#   Both blinking fast = error: position unknown, press a button to regain control
 # =============================================================================
 
 substitutions:
@@ -83,6 +85,9 @@ substitutions:
 
   # Keeps power on briefly after the end signal, so the valve seats fully.
   settle_time: 500ms
+
+  # Panel lights: one full breath (dim, bright, dim) while the valve moves.
+  breath_ms: "2000"          # milliseconds
 
   # Longest "close" pulse used to read the position after a restart. It ends as
   # soon as a signal appears, normally after about 0.15s.
@@ -343,16 +348,34 @@ output:
     pin: ${led_red_pin}
 
 interval:
-  - interval: 100ms
+  - interval: 20ms             # short steps, so the breathing looks smooth
     then:
       - lambda: |-
           const uint32_t t = millis();
+          const bool is_moving = id(move_valve).is_running();
+          const bool checking = !is_moving && id(control_lost) &&
+              (id(valve_problem).state.empty() || id(valve_problem).state == "Checking position");
+
+          // Every breath starts dim, also when the direction changes mid-move.
+          static int last_mode = -1;
+          static uint32_t breath_start = 0;
+          const int mode = is_moving ? (id(target_open) ? 1 : 2) : checking ? 3 : 0;
+          if (mode != last_mode) {
+            last_mode = mode;
+            breath_start = t;
+          }
+          const uint32_t period = ${breath_ms};
+          const float phase = (float) ((t - breath_start) % period) / period;
+          const float wave = 0.5f - 0.5f * cosf(phase * 2.0f * (float) M_PI);
+          const float breath = 0.02f + 0.98f * powf(wave, 2.2f);   // even to the eye
+
           float green = 0.0f, red = 0.0f;
-          if (id(move_valve).is_running()) {
-            const float on = (t / 500) % 2 ? 1.0f : 0.0f;
-            (id(target_open) ? green : red) = on;
+          if (is_moving) {
+            (id(target_open) ? green : red) = breath;
+          } else if (checking) {
+            green = red = breath;
           } else if (id(control_lost)) {
-            green = red = (t / 125) % 2 ? 1.0f : 0.0f;
+            green = red = (t / 125) % 2 ? 1.0f : 0.0f;   // blinking is only for errors
           } else {
             (id(water_valve).position > 0.5f ? green : red) = 1.0f;
           }
