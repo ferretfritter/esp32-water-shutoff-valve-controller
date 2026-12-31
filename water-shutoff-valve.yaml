@@ -397,12 +397,22 @@ interval:
           // Every breath starts dim, also when the direction changes mid-move.
           static int last_mode = -1;
           static uint32_t breath_start = 0;
+          // When the valve arrives, the breath carries on to its next peak, then solid.
+          static bool finishing = false;
+          static uint32_t finish_at = 0;
+          const uint32_t period = ${breath_ms};
           const int mode = is_moving ? (id(target_open) ? 1 : 2) : checking ? 3 : 0;
           if (mode != last_mode) {
+            finishing = mode == 0 && last_mode > 0;
+            if (finishing) {
+              const uint32_t into = (t - breath_start) % period;
+              finish_at = t + (into <= period / 2 ? period / 2 : period + period / 2) - into;
+            } else {
+              breath_start = t;
+            }
             last_mode = mode;
-            breath_start = t;
           }
-          const uint32_t period = ${breath_ms};
+          if (finishing && (int32_t) (t - finish_at) >= 0) finishing = false;
           const float phase = (float) ((t - breath_start) % period) / period;
           const float wave = 0.5f - 0.5f * cosf(phase * 2.0f * (float) M_PI);
           const float breath = 0.02f + 0.98f * powf(wave, 2.2f);   // even to the eye
@@ -421,7 +431,7 @@ interval:
           } else if (id(control_lost)) {
             green = red = (t / 125) % 2 ? 1.0f : 0.0f;   // blinking is only for errors
           } else {
-            float level = 1.0f;
+            float level = finishing ? breath : 1.0f;
             if (id(already_there).is_running())   // off and on, 3 times
               level = ((t - id(flash_start)) / 150) % 2 ? 1.0f : 0.0f;
             (id(water_valve).position > 0.5f ? green : red) = level;
