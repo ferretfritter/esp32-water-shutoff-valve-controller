@@ -108,11 +108,14 @@ The button lights run on 12-24V, so the ESP32 switches each one through a transi
 
 A Wi-Fi reset makes the board forget its network and restart with its setup hotspot. The valve does not move while both switches are held, and the Cycles count is kept. To enter the new network, see [Wi-Fi setup](#wi-fi-setup).
 
+If the valve is already in the position you ask for, and the signals confirm it, the relays are not cycled. That switch's light flashes 3 times instead.
+
 What the lights show:
 
 | Light | Meaning |
 |---|---|
 | Solid | Position verified and valve powered |
+| 3 quick flashes, one light | Valve is already in that position |
 | Breathing, one light | Valve is opening (green) or closing (red) |
 | Breathing, both lights | Checking the position after a restart |
 | Alternating between the two lights | Both switches held: Wi-Fi reset counting down |

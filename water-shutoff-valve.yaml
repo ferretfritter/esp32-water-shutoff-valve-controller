@@ -58,6 +58,8 @@
 #   Open:  hold WATER ON until the valve starts to move (on_hold_time)
 #   Close: press WATER OFF once
 #   Both also regain control when the position is unknown.
+#   If the valve is already verified at that end, the relays are left alone and the
+#   light flashes 3 times instead.
 #   Wi-Fi reset: hold both for wifi_reset_time. The valve does not move while both
 #   are held. The lights alternate, then both turn solid, the saved Wi-Fi is forgotten and the board
 #   restarts with its setup hotspot. Cycles and Travel Time are kept.
@@ -70,6 +72,7 @@
 #
 # PANEL LIGHTS
 #   Solid = verified and powered
+#   3 quick flashes = already in that position, nothing to do
 #   Breathing = moving (that direction's light), or both while the position is
 #   checked after a restart
 #   Alternating = both switches held, Wi-Fi reset counting down
@@ -196,6 +199,10 @@ globals:
     type: bool
     restore_value: false
     initial_value: 'false'
+  - id: flash_start        # when the 3 quick flashes began
+    type: uint32_t
+    restore_value: false
+    initial_value: '0'
   - id: off_pressed_at     # when WATER OFF was last pressed
     type: uint32_t
     restore_value: false
@@ -322,8 +329,7 @@ binary_sensor:
             lambda: 'return id(button_on).state && millis() - id(off_pressed_at) < 1000;'
           then:
             - script.stop: close_press
-            - script.execute: regain_control
-            - valve.close: water_valve
+            - script.execute: panel_close
 
   - platform: status
     name: "Online"
@@ -415,7 +421,10 @@ interval:
           } else if (id(control_lost)) {
             green = red = (t / 125) % 2 ? 1.0f : 0.0f;   // blinking is only for errors
           } else {
-            (id(water_valve).position > 0.5f ? green : red) = 1.0f;
+            float level = 1.0f;
+            if (id(already_there).is_running())   // off and on, 3 times
+              level = ((t - id(flash_start)) / 150) % 2 ? 1.0f : 0.0f;
+            (id(water_valve).position > 0.5f ? green : red) = level;
           }
           id(led_green).set_level(green);
           id(led_red).set_level(red);
@@ -499,8 +508,7 @@ script:
           condition:
             lambda: 'return id(button_on).state && !id(button_off).state;'
           then:
-            - script.execute: regain_control
-            - valve.open: water_valve
+            - script.execute: panel_open
 
   # Waits a moment, so pressing both together does not close the valve.
   - id: close_press
@@ -512,8 +520,39 @@ script:
           condition:
             lambda: 'return !id(button_on).state;'
           then:
+            - script.execute: panel_close
+
+  # Already verified and held at that end: only flash the light, leave the relays
+  # alone. In every other case, regain control if needed and move.
+  - id: panel_open
+    mode: single
+    then:
+      - if:
+          condition:
+            lambda: 'return id(holding) && id(target_open) && id(signal_open).state && !id(signal_closed).state;'
+          then:
+            - script.execute: already_there
+          else:
+            - script.execute: regain_control
+            - valve.open: water_valve
+
+  - id: panel_close
+    mode: single
+    then:
+      - if:
+          condition:
+            lambda: 'return id(holding) && !id(target_open) && id(signal_closed).state && !id(signal_open).state;'
+          then:
+            - script.execute: already_there
+          else:
             - script.execute: regain_control
             - valve.close: water_valve
+
+  - id: already_there           # 3 quick flashes, shown by the light code
+    mode: restart
+    then:
+      - lambda: 'id(flash_start) = millis();'
+      - delay: 900ms
 
   # Stopped as soon as either switch is released.
   - id: wifi_reset_hold
