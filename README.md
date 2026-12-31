@@ -30,7 +30,7 @@ ESPHome firmware for a motorized main water shut-off valve, with live position f
 
 The KLD20 is a 24V motor-operated valve that holds its last position if power is lost. The valve should be energized continuously. Internal circuitry requires power to provide Open Signal or Closed Signal continuity with Signal Common. Internal limit switches cut motor current at the end of travel so there is no risk of damage to the motor.
 
-When a switch closes at the end of travel, it provides continuity between Signal Common (brown) and the matching signal wire: Open Signal (blue) when fully open, or Closed Signal (yellow) when fully closed.
+When a switch closes at the end of travel, it provides continuity between Signal Common (brown) and the matching signal wire: Open Signal (blue) when fully open, or Closed Signal (yellow) when fully closed. These limit switches will not provide output when in manual mode.
 
 The position window shows the valve state: a horizontal red line is open, a vertical red line is closed.
 
