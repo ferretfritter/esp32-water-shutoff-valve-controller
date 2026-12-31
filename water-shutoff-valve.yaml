@@ -2,11 +2,19 @@
 # Main water shut-off valve - KLD20S BD3O (Rheem / North Star 7388598), 24 V DC
 # Board: ESP32_Relay_X4 (relays on GPIO32 / 33 / 25 / 26, LED on GPIO23)
 #
+# VALVE CONNECTOR (6-pin JST XH 2.54 mm, female)
+#   1 PINK    +24 V power (closes the valve on its own; "red" in this file)
+#   2 GREEN   open command, +24 V along with pink
+#   3 BLACK   24 V -
+#   4 YELLOW  closed signal (joins brown when fully closed)
+#   5 BROWN   signal common
+#   6 BLUE    open signal (joins brown when fully open)
+#
 # WIRING
 #   24 V +  -> board DC input +
 #   24 V +  -> 1 A fuse -> Relay 1 COM and Relay 2 COM
 #   24 V -  -> board DC input -  and valve BLACK
-#   Relay 1 NO -> valve RED / PINK   (valve power, closes the valve on its own)
+#   Relay 1 NO -> valve PINK         (valve power, closes the valve on its own)
 #   Relay 2 NO -> valve GREEN        (open command)
 #
 #   Signal wires (plain relay contacts, bench-tested Dec 30 2026):

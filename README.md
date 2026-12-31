@@ -16,13 +16,30 @@ ESPHome firmware for a motorized main water shut-off valve, with live position f
 - **After a restart** it gives one "close" pulse of at most 0.75 s to read the position. If the valve is fully open or closed, it holds that end. If it is partway, power is cut.
 - **Cycles** counts completed moves over the valve's life. It is kept through restarts and firmware updates.
 
+## Valve connector pinout
+
+The valve's cable ends in a **6-pin JST XH 2.54 mm female** connector.
+
+| Pin | Wire | Function | Connects to |
+|---|---|---|---|
+| 1 | Pink | +24 V power (closes the valve on its own) | Relay 1 NO |
+| 2 | Green | Open command (+24 V, along with pink) | Relay 2 NO |
+| 3 | Black | 24 V − | 24 V − |
+| 4 | Yellow | Closed signal: joins brown when fully closed | GPIO19 |
+| 5 | Brown | Signal common | Board GND |
+| 6 | Blue | Open signal: joins brown when fully open | GPIO21 |
+
+The signals only work while the valve has power. Never put 24 V on pins 4 to 6; they go to the ESP32.
+
+This is the order on one 7388598 valve, so check the wire colors on yours before applying power. The firmware calls the pink wire "red".
+
 ## Wiring
 
 | From | To |
 |---|---|
 | 24 V + | Board DC input +, and through a 1 A fuse to Relay 1 COM and Relay 2 COM |
 | 24 V − | Board DC input −, and valve black |
-| Relay 1 NO | Valve red / pink (power; closes the valve on its own) |
+| Relay 1 NO | Valve pink (power; closes the valve on its own) |
 | Relay 2 NO | Valve green (open command) |
 | Valve brown | Board GND (signal common) |
 | Valve blue | GPIO21 (open signal) |
@@ -36,8 +53,6 @@ Optional panel:
 | WATER OFF button | GPIO22 and GND |
 | WATER ON light | GPIO16 and GND |
 | WATER OFF light | GPIO17 and GND |
-
-Wire colors can differ between valves, so check yours first.
 
 ## Install
 
