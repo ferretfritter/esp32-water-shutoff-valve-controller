@@ -1,4 +1,4 @@
-# Water Shutoff Valve Controller
+# ESP32 Water Shutoff Valve Controller
 
 ESPHome firmware for a motorized main water shut-off valve, with live position feedback in Home Assistant.
 
@@ -18,7 +18,7 @@ ESPHome firmware for a motorized main water shut-off valve, with live position f
 
 ## Valve connector pinout
 
-The valve's cable ends in a **6-pin JST XH 2.54 mm female** connector. Pin 1 is at the end with the small notch.
+The valve's cable ends in a **6-pin JST XH 2.54 mm female** connector. Pin 1 is at the end with the small notch (the circuit 1 mark).
 
 ![Valve connector pinout: pin 1, at the notched end, is pink, then green, black, yellow, brown and blue](images/valve-connector.svg)
 

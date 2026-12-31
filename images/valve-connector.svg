@@ -1,46 +1,90 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" width="900" height="500" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 886" width="920" height="886" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
 <title id="t">Valve connector pinout, 6-pin JST XH female</title>
-<desc id="d">Pin 1, at the end with the small notch, is pink. Then 2 green, 3 black, 4 yellow, 5 brown, 6 blue.</desc>
-<rect x="1" y="1" width="898" height="498" rx="14" fill="#ffffff" stroke="#d0d7de" stroke-width="2"/>
-<text x="50" y="44" font-size="22" font-weight="700" fill="#1f2328">Valve connector: 6-pin JST XH, female</text>
-<rect x="117" y="226" width="16" height="96" fill="#f48fb1" stroke="#1f2328" stroke-opacity="0.35"/>
-<rect x="247" y="226" width="16" height="96" fill="#2e9e4f" stroke="#1f2328" stroke-opacity="0.35"/>
-<rect x="377" y="226" width="16" height="96" fill="#1c1c1c" stroke="#1f2328" stroke-opacity="0.35"/>
-<rect x="507" y="226" width="16" height="96" fill="#f2c200" stroke="#1f2328" stroke-opacity="0.35"/>
-<rect x="637" y="226" width="16" height="96" fill="#7b4a2b" stroke="#1f2328" stroke-opacity="0.35"/>
-<rect x="767" y="226" width="16" height="96" fill="#1f6fd1" stroke="#1f2328" stroke-opacity="0.35"/>
-<path d="M58 120 H111 V136 H139 V120 H842 Q850 120 850 128 V222 Q850 230 842 230 H58 Q50 230 50 222 V128 Q50 120 58 120 Z" fill="#f3efe4" stroke="#57534a" stroke-width="3" stroke-linejoin="round"/>
-<path d="M125 98 V126" stroke="#c62828" stroke-width="3"/><path d="M118 117 L125 129 L132 117 Z" fill="#c62828"/>
-<text x="111" y="88" font-size="17" font-weight="700" fill="#c62828">Small notch = pin 1</text>
-<rect x="102" y="154" width="46" height="46" rx="4" fill="#3a3833"/>
-<text x="125" y="186" font-size="26" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
-<text x="125" y="352" font-size="19" font-weight="700" fill="#1f2328" text-anchor="middle">Pink</text>
-<text x="125" y="378" font-size="16" fill="#1f2328" text-anchor="middle">+24 V power</text>
-<text x="125" y="402" font-size="16" fill="#59636e" text-anchor="middle">→ Relay 1 NO</text>
-<rect x="232" y="154" width="46" height="46" rx="4" fill="#3a3833"/>
-<text x="255" y="186" font-size="26" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
-<text x="255" y="352" font-size="19" font-weight="700" fill="#1f2328" text-anchor="middle">Green</text>
-<text x="255" y="378" font-size="16" fill="#1f2328" text-anchor="middle">Open command</text>
-<text x="255" y="402" font-size="16" fill="#59636e" text-anchor="middle">→ Relay 2 NO</text>
-<rect x="362" y="154" width="46" height="46" rx="4" fill="#3a3833"/>
-<text x="385" y="186" font-size="26" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
-<text x="385" y="352" font-size="19" font-weight="700" fill="#1f2328" text-anchor="middle">Black</text>
-<text x="385" y="378" font-size="16" fill="#1f2328" text-anchor="middle">24 V −</text>
-<text x="385" y="402" font-size="16" fill="#59636e" text-anchor="middle">→ 24 V −</text>
-<rect x="492" y="154" width="46" height="46" rx="4" fill="#3a3833"/>
-<text x="515" y="186" font-size="26" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
-<text x="515" y="352" font-size="19" font-weight="700" fill="#1f2328" text-anchor="middle">Yellow</text>
-<text x="515" y="378" font-size="16" fill="#1f2328" text-anchor="middle">Closed signal</text>
-<text x="515" y="402" font-size="16" fill="#59636e" text-anchor="middle">→ GPIO19</text>
-<rect x="622" y="154" width="46" height="46" rx="4" fill="#3a3833"/>
-<text x="645" y="186" font-size="26" font-weight="700" fill="#ffffff" text-anchor="middle">5</text>
-<text x="645" y="352" font-size="19" font-weight="700" fill="#1f2328" text-anchor="middle">Brown</text>
-<text x="645" y="378" font-size="16" fill="#1f2328" text-anchor="middle">Signal common</text>
-<text x="645" y="402" font-size="16" fill="#59636e" text-anchor="middle">→ Board GND</text>
-<rect x="752" y="154" width="46" height="46" rx="4" fill="#3a3833"/>
-<text x="775" y="186" font-size="26" font-weight="700" fill="#ffffff" text-anchor="middle">6</text>
-<text x="775" y="352" font-size="19" font-weight="700" fill="#1f2328" text-anchor="middle">Blue</text>
-<text x="775" y="378" font-size="16" fill="#1f2328" text-anchor="middle">Open signal</text>
-<text x="775" y="402" font-size="16" fill="#59636e" text-anchor="middle">→ GPIO21</text>
-<text x="50" y="456" font-size="16" fill="#59636e">Not to scale. Whichever way you hold the connector, count from the notched end.</text>
+<desc id="d">The circuit 1 mark is a small notch in the end of the connector next to pin 1. Pins: 1 pink, 2 green, 3 black, 4 yellow, 5 brown, 6 blue.</desc>
+<rect x="1" y="1" width="918" height="884" rx="14" fill="#ffffff" stroke="#d0d7de" stroke-width="2"/>
+<polygon points="161.6,636.5 435.2,794.5 435.2,654.5 161.6,496.5" fill="#e4dcc8" stroke="#2b2a27" stroke-width="1.6" stroke-linejoin="round" />
+<polygon points="89.7,678.0 161.6,636.5 161.6,496.5 89.7,538.0" fill="#cfc6ae" stroke="#2b2a27" stroke-width="1.6" stroke-linejoin="round" />
+<polygon points="89.7,662.0 363.4,820.0 435.2,778.5 161.6,620.5" fill="#c9c0a8" stroke="#2b2a27" stroke-width="1.6" stroke-linejoin="round" />
+<polygon points="154.7,663.9 165.7,657.5 165.7,553.5 154.7,559.9" fill="#a9adb4" stroke="#2b2a27" stroke-width="1.6" stroke-linejoin="round" />
+<polygon points="143.6,657.5 154.7,663.9 154.7,559.9 143.6,553.5" fill="#c9ccd1" stroke="#2b2a27" stroke-width="1.6" stroke-linejoin="round" />
+<polygon points="143.6,553.5 154.7,559.9 165.7,553.5 154.7,547.1" fill="#f4f4f4" stroke="#2b2a27" stroke-width="1.6" stroke-linejoin="round" />
+<polygon points="198.0,688.9 209.0,682.5 209.0,578.5 198.0,584.9" fill="#a9adb4" stroke="#2b2a27" stroke-width="1.6" stroke-linejoin="round" />
+<polygon points="186.9,682.5 198.0,688.9 198.0,584.9 186.9,578.5" fill="#c9ccd1" stroke="#2b2a27" stroke-width="1.6" stroke-linejoin="round" />
+<polygon points="186.9,578.5 198.0,584.9 209.0,578.5 198.0,572.1" fill="#f4f4f4" stroke="#2b2a27" stroke-width="1.6" stroke-linejoin="round" />
+<polygon points="241.3,713.9 252.3,707.5 252.3,603.5 241.3,609.9" fill="#a9adb4" stroke="#2b2a27" stroke-width="1.6" stroke-linejoin="round" />
+<polygon points="230.2,707.5 241.3,713.9 241.3,609.9 230.2,603.5" fill="#c9ccd1" stroke="#2b2a27" stroke-width="1.6" stroke-linejoin="round" />
+<polygon points="230.2,603.5 241.3,609.9 252.3,603.5 241.3,597.1" fill="#f4f4f4" stroke="#2b2a27" stroke-width="1.6" stroke-linejoin="round" />
+<polygon points="284.6,738.9 295.6,732.5 295.6,628.5 284.6,634.9" fill="#a9adb4" stroke="#2b2a27" stroke-width="1.6" stroke-linejoin="round" />
+<polygon points="273.5,732.5 284.6,738.9 284.6,634.9 273.5,628.5" fill="#c9ccd1" stroke="#2b2a27" stroke-width="1.6" stroke-linejoin="round" />
+<polygon points="273.5,628.5 284.6,634.9 295.6,628.5 284.6,622.1" fill="#f4f4f4" stroke="#2b2a27" stroke-width="1.6" stroke-linejoin="round" />
+<polygon points="327.9,763.9 338.9,757.5 338.9,653.5 327.9,659.9" fill="#a9adb4" stroke="#2b2a27" stroke-width="1.6" stroke-linejoin="round" />
+<polygon points="316.8,757.5 327.9,763.9 327.9,659.9 316.8,653.5" fill="#c9ccd1" stroke="#2b2a27" stroke-width="1.6" stroke-linejoin="round" />
+<polygon points="316.8,653.5 327.9,659.9 338.9,653.5 327.9,647.1" fill="#f4f4f4" stroke="#2b2a27" stroke-width="1.6" stroke-linejoin="round" />
+<polygon points="371.2,788.9 382.2,782.5 382.2,678.5 371.2,684.9" fill="#a9adb4" stroke="#2b2a27" stroke-width="1.6" stroke-linejoin="round" />
+<polygon points="360.1,782.5 371.2,788.9 371.2,684.9 360.1,678.5" fill="#c9ccd1" stroke="#2b2a27" stroke-width="1.6" stroke-linejoin="round" />
+<polygon points="360.1,678.5 371.2,684.9 382.2,678.5 371.2,672.1" fill="#f4f4f4" stroke="#2b2a27" stroke-width="1.6" stroke-linejoin="round" />
+<polygon points="96.6,626.0 112.2,635.0 126.1,627.0 110.5,618.0" fill="#fbf8ef" stroke="#2b2a27" stroke-width="1.6" stroke-linejoin="round" />
+<polygon points="96.6,626.0 110.5,618.0 110.5,550.0 96.6,558.0" fill="#ddd5c0" stroke="#2b2a27" stroke-width="1.6" stroke-linejoin="round" />
+<polygon points="313.1,751.0 328.7,760.0 342.6,752.0 327.0,743.0" fill="#fbf8ef" stroke="#2b2a27" stroke-width="1.6" stroke-linejoin="round" />
+<polygon points="313.1,751.0 327.0,743.0 327.0,675.0 313.1,683.0" fill="#ddd5c0" stroke="#2b2a27" stroke-width="1.6" stroke-linejoin="round" />
+<polygon points="363.4,852.0 463.0,794.5 463.0,654.5 363.4,712.0" fill="#ddd5c0" stroke="#2b2a27" stroke-width="1.6" stroke-linejoin="round" />
+<polygon points="62.0,678.0 363.4,852.0 363.4,712.0 328.7,692.0 328.7,760.0 313.1,751.0 313.1,683.0 112.2,567.0 112.2,635.0 96.6,626.0 96.6,558.0 62.0,538.0" fill="#efe9d9" stroke="#2b2a27" stroke-width="1.6" stroke-linejoin="round" />
+<polygon points="328.7,692.0 363.4,712.0 463.0,654.5 161.6,480.5 62.0,538.0 96.6,558.0 110.5,550.0 89.7,538.0 161.6,496.5 435.2,654.5 363.4,696.0 342.6,684.0" fill="#fbf8ef" stroke="#2b2a27" stroke-width="1.6" stroke-linejoin="round" />
+<polygon points="112.2,567.0 313.1,683.0 327.0,675.0 126.1,559.0" fill="#fbf8ef" stroke="#2b2a27" stroke-width="1.6" stroke-linejoin="round" />
+<text transform="matrix(.866 .5 0 1 212.7 717.0)" font-size="30" font-weight="700" fill="#2b2a27" text-anchor="middle">6</text>
+<polygon points="351.2,601.0 442.2,548.5 442.2,371.5 351.2,424.0" fill="#ddd5c0" stroke="#2b2a27" stroke-width="1.6" stroke-linejoin="round" />
+<polygon points="74.1,441.0 351.2,601.0 351.2,424.0 74.1,264.0" fill="#efe9d9" stroke="#2b2a27" stroke-width="1.6" stroke-linejoin="round" />
+<polygon points="74.1,264.0 351.2,424.0 442.2,371.5 165.1,211.5" fill="#fbf8ef" stroke="#2b2a27" stroke-width="1.6" stroke-linejoin="round" />
+<polygon points="93.2,293.0 93.2,430.0 108.8,445.0 108.8,284.0" fill="#ddd5c0" stroke="#2b2a27" stroke-width="1.6" stroke-linejoin="round" />
+<polygon points="74.1,282.0 93.2,293.0 93.2,430.0 74.1,419.0" fill="#efe9d9" stroke="#2b2a27" stroke-width="1.6" stroke-linejoin="round" />
+<polygon points="74.1,419.0 93.2,430.0 108.8,445.0 89.7,434.0" fill="#ddd5c0" stroke="#2b2a27" stroke-width="1.6" stroke-linejoin="round" />
+<polygon points="320.1,424.0 320.1,561.0 335.7,576.0 335.7,415.0" fill="#ddd5c0" stroke="#2b2a27" stroke-width="1.6" stroke-linejoin="round" />
+<polygon points="301.0,413.0 320.1,424.0 320.1,561.0 301.0,550.0" fill="#efe9d9" stroke="#2b2a27" stroke-width="1.6" stroke-linejoin="round" />
+<polygon points="301.0,550.0 320.1,561.0 335.7,576.0 316.6,565.0" fill="#ddd5c0" stroke="#2b2a27" stroke-width="1.6" stroke-linejoin="round" />
+<polygon points="320.1,443.0 335.7,434.0 335.7,415.0 320.1,424.0" fill="#ddd5c0" stroke="#2b2a27" stroke-width="1.6" stroke-linejoin="round" />
+<polygon points="74.1,301.0 320.1,443.0 320.1,424.0 74.1,282.0" fill="#efe9d9" stroke="#2b2a27" stroke-width="1.6" stroke-linejoin="round" />
+<polygon points="74.1,282.0 320.1,424.0 335.7,415.0 89.7,273.0" fill="#fbf8ef" stroke="#2b2a27" stroke-width="1.6" stroke-linejoin="round" />
+<polygon points="62.0,257.0 89.7,273.0 89.7,254.0 62.0,238.0" fill="#efe9d9" stroke="#2b2a27" stroke-width="1.6" stroke-linejoin="round" />
+<polygon points="74.1,282.0 320.1,424.0 320.1,405.0 74.1,263.0" fill="#efe9d9" stroke="#2b2a27" stroke-width="1.6" stroke-linejoin="round" />
+<polygon points="430.9,392.0 463.0,373.5 463.0,354.5 430.9,373.0" fill="#ddd5c0" stroke="#2b2a27" stroke-width="1.6" stroke-linejoin="round" />
+<polygon points="398.0,392.0 430.9,392.0 430.9,373.0 398.0,373.0" fill="#e53935" stroke="#2b2a27" stroke-width="1.6" stroke-linejoin="round" />
+<polygon points="320.1,424.0 335.7,415.0 335.7,396.0 320.1,405.0" fill="#ddd5c0" stroke="#2b2a27" stroke-width="1.6" stroke-linejoin="round" />
+<polygon points="363.4,431.0 398.0,411.0 398.0,392.0 363.4,412.0" fill="#ddd5c0" stroke="#2b2a27" stroke-width="1.6" stroke-linejoin="round" />
+<polygon points="335.7,415.0 363.4,431.0 363.4,412.0 335.7,396.0" fill="#efe9d9" stroke="#2b2a27" stroke-width="1.6" stroke-linejoin="round" />
+<polygon points="62.0,238.0 89.7,254.0 74.1,263.0 320.1,405.0 335.7,396.0 363.4,412.0 398.0,392.0 398.0,373.0 430.9,373.0 463.0,354.5 161.6,180.5" fill="#fbf8ef" stroke="#2b2a27" stroke-width="1.6" stroke-linejoin="round" />
+<polygon points="113.1,241.5 140.8,257.5 196.2,225.5 168.5,209.5" fill="#4a463d" stroke="#2b2a27" stroke-width="1.2" stroke-linejoin="round" />
+<polygon points="156.4,266.5 184.1,282.5 239.5,250.5 211.8,234.5" fill="#4a463d" stroke="#2b2a27" stroke-width="1.2" stroke-linejoin="round" />
+<polygon points="199.7,291.5 227.4,307.5 282.8,275.5 255.1,259.5" fill="#4a463d" stroke="#2b2a27" stroke-width="1.2" stroke-linejoin="round" />
+<polygon points="243.0,316.5 270.7,332.5 326.1,300.5 298.4,284.5" fill="#4a463d" stroke="#2b2a27" stroke-width="1.2" stroke-linejoin="round" />
+<polygon points="286.3,341.5 314.0,357.5 369.4,325.5 341.7,309.5" fill="#4a463d" stroke="#2b2a27" stroke-width="1.2" stroke-linejoin="round" />
+<polygon points="329.6,366.5 357.3,382.5 412.7,350.5 385.0,334.5" fill="#4a463d" stroke="#2b2a27" stroke-width="1.2" stroke-linejoin="round" />
+<path d="M139.2 104.5 V236.5 A15.4 8.9 0 0 0 170.1 236.5 V104.5 Z" fill="#1f6fd1" stroke="#2b2a27" stroke-width="1.6"/>
+<ellipse cx="154.7" cy="104.5" rx="15.4" ry="8.9" fill="#1f6fd1" stroke="#2b2a27" stroke-width="1.6"/><ellipse cx="154.7" cy="104.5" rx="7.7" ry="4.5" fill="#d98c4a" stroke="#2b2a27" stroke-width="1"/>
+<text x="154.7" y="148.5" font-size="20" font-weight="700" fill="#fff" text-anchor="middle">6</text>
+<path d="M182.5 129.5 V261.5 A15.4 8.9 0 0 0 213.4 261.5 V129.5 Z" fill="#7b4a2b" stroke="#2b2a27" stroke-width="1.6"/>
+<ellipse cx="198.0" cy="129.5" rx="15.4" ry="8.9" fill="#7b4a2b" stroke="#2b2a27" stroke-width="1.6"/><ellipse cx="198.0" cy="129.5" rx="7.7" ry="4.5" fill="#d98c4a" stroke="#2b2a27" stroke-width="1"/>
+<text x="198.0" y="173.5" font-size="20" font-weight="700" fill="#fff" text-anchor="middle">5</text>
+<path d="M225.8 154.5 V286.5 A15.4 8.9 0 0 0 256.7 286.5 V154.5 Z" fill="#f2c200" stroke="#2b2a27" stroke-width="1.6"/>
+<ellipse cx="241.3" cy="154.5" rx="15.4" ry="8.9" fill="#f2c200" stroke="#2b2a27" stroke-width="1.6"/><ellipse cx="241.3" cy="154.5" rx="7.7" ry="4.5" fill="#d98c4a" stroke="#2b2a27" stroke-width="1"/>
+<text x="241.3" y="198.5" font-size="20" font-weight="700" fill="#1f2328" text-anchor="middle">4</text>
+<path d="M269.1 179.5 V311.5 A15.4 8.9 0 0 0 300.0 311.5 V179.5 Z" fill="#1c1c1c" stroke="#2b2a27" stroke-width="1.6"/>
+<ellipse cx="284.6" cy="179.5" rx="15.4" ry="8.9" fill="#1c1c1c" stroke="#777" stroke-width="1.6"/><ellipse cx="284.6" cy="179.5" rx="7.7" ry="4.5" fill="#d98c4a" stroke="#2b2a27" stroke-width="1"/>
+<text x="284.6" y="223.5" font-size="20" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<path d="M312.4 204.5 V336.5 A15.4 8.9 0 0 0 343.3 336.5 V204.5 Z" fill="#2e9e4f" stroke="#2b2a27" stroke-width="1.6"/>
+<ellipse cx="327.9" cy="204.5" rx="15.4" ry="8.9" fill="#2e9e4f" stroke="#2b2a27" stroke-width="1.6"/><ellipse cx="327.9" cy="204.5" rx="7.7" ry="4.5" fill="#d98c4a" stroke="#2b2a27" stroke-width="1"/>
+<text x="327.9" y="248.5" font-size="20" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<path d="M355.7 229.5 V361.5 A15.4 8.9 0 0 0 386.6 361.5 V229.5 Z" fill="#f48fb1" stroke="#2b2a27" stroke-width="1.6"/>
+<ellipse cx="371.2" cy="229.5" rx="15.4" ry="8.9" fill="#f48fb1" stroke="#2b2a27" stroke-width="1.6"/><ellipse cx="371.2" cy="229.5" rx="7.7" ry="4.5" fill="#d98c4a" stroke="#2b2a27" stroke-width="1"/>
+<text x="371.2" y="273.5" font-size="20" font-weight="700" fill="#1f2328" text-anchor="middle">1</text>
+<path d="M514.5 382.0 H440.5" stroke="#c62828" stroke-width="3"/><path d="M426.5 382.0 l16 -7 v14 Z" fill="#c62828"/>
+<text x="522.5" y="380.0" font-size="19" font-weight="700" fill="#c62828">Circuit 1 mark</text><text x="522.5" y="402.0" font-size="16" fill="#c62828">small notch at the pin 1 end</text>
+<text x="520" y="50" font-size="24" font-weight="700" fill="#1f2328">Valve connector pinout</text><text x="520" y="76" font-size="16" fill="#59636e">6-pin JST XH, female, on the valve cable</text>
+<rect x="520" y="99" width="26" height="26" rx="5" fill="#f48fb1" stroke="#2b2a27"/><text x="533" y="118" font-size="17" font-weight="700" fill="#1f2328" text-anchor="middle">1</text><text x="560" y="118" font-size="17" font-weight="700" fill="#1f2328">Pink</text><text x="632" y="118" font-size="17" fill="#1f2328">+24 V power</text><text x="770" y="118" font-size="17" fill="#59636e">→ Relay 1 NO</text>
+<rect x="520" y="131" width="26" height="26" rx="5" fill="#2e9e4f" stroke="#2b2a27"/><text x="533" y="150" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">2</text><text x="560" y="150" font-size="17" font-weight="700" fill="#1f2328">Green</text><text x="632" y="150" font-size="17" fill="#1f2328">Open command</text><text x="770" y="150" font-size="17" fill="#59636e">→ Relay 2 NO</text>
+<rect x="520" y="163" width="26" height="26" rx="5" fill="#1c1c1c" stroke="#2b2a27"/><text x="533" y="182" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">3</text><text x="560" y="182" font-size="17" font-weight="700" fill="#1f2328">Black</text><text x="632" y="182" font-size="17" fill="#1f2328">24 V −</text><text x="770" y="182" font-size="17" fill="#59636e">→ 24 V −</text>
+<rect x="520" y="195" width="26" height="26" rx="5" fill="#f2c200" stroke="#2b2a27"/><text x="533" y="214" font-size="17" font-weight="700" fill="#1f2328" text-anchor="middle">4</text><text x="560" y="214" font-size="17" font-weight="700" fill="#1f2328">Yellow</text><text x="632" y="214" font-size="17" fill="#1f2328">Closed signal</text><text x="770" y="214" font-size="17" fill="#59636e">→ GPIO19</text>
+<rect x="520" y="227" width="26" height="26" rx="5" fill="#7b4a2b" stroke="#2b2a27"/><text x="533" y="246" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">5</text><text x="560" y="246" font-size="17" font-weight="700" fill="#1f2328">Brown</text><text x="632" y="246" font-size="17" fill="#1f2328">Signal common</text><text x="770" y="246" font-size="17" fill="#59636e">→ Board GND</text>
+<rect x="520" y="259" width="26" height="26" rx="5" fill="#1f6fd1" stroke="#2b2a27"/><text x="533" y="278" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">6</text><text x="560" y="278" font-size="17" font-weight="700" fill="#1f2328">Blue</text><text x="632" y="278" font-size="17" fill="#1f2328">Open signal</text><text x="770" y="278" font-size="17" fill="#59636e">→ GPIO21</text>
+<text x="487" y="782" font-size="17" font-weight="700" fill="#1f2328">Mating 6-pin header</text><text x="487" y="804" font-size="16" fill="#59636e">male pins</text>
+<text x="520" y="858" font-size="15" fill="#59636e">Simplified drawing, not to scale.</text>
 </svg>
