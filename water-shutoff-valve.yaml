@@ -1,19 +1,19 @@
 # =============================================================================
-# Main water shut-off valve - KLD20 BD3O (Rheem / North Star 7388598), 24 V DC
+# Main water shut-off valve - KLD20 BD3O (Rheem / North Star 7388598), 24V DC
 # Board: ESP32_Relay_X4 (relays on GPIO32 / 33 / 25 / 26, LED on GPIO23)
 #
 # VALVE CONNECTOR (6-pin JST XH 2.54 mm, female; the small notch marks pin 1)
-#   1 PINK    +24 V power (closes the valve on its own; "red" in this file)
-#   2 GREEN   open command, +24 V along with pink
-#   3 BLACK   24 V -
+#   1 PINK    +24V power (closes the valve on its own; "red" in this file)
+#   2 GREEN   open command, +24V along with pink
+#   3 BLACK   24V -
 #   4 YELLOW  closed signal (joins brown when fully closed)
 #   5 BROWN   signal common
 #   6 BLUE    open signal (joins brown when fully open)
 #
 # WIRING
-#   24 V +  -> board DC input +
-#   24 V +  -> 1 A fuse -> Relay 1 COM and Relay 2 COM
-#   24 V -  -> board DC input -  and valve BLACK
+#   24V +  -> board DC input +
+#   24V +  -> 1 A fuse -> Relay 1 COM and Relay 2 COM
+#   24V -  -> board DC input -  and valve BLACK
 #   Relay 1 NO -> valve PINK         (valve power, closes the valve on its own)
 #   Relay 2 NO -> valve GREEN        (open command)
 #
@@ -25,14 +25,14 @@
 #   Panel (optional; everything works without it):
 #   WATER ON button  -> GPIO18 and GND
 #   WATER OFF button -> GPIO22 and GND
-#   Button lights (12-24 V), each through a 2N2222 NPN transistor:
-#     light +  -> 24 V + after the 1 A fuse      light - -> collector
+#   Button lights (12-24V), each through a 2N2222 NPN transistor:
+#     light +  -> 24V + after the 1 A fuse      light - -> collector
 #     base     -> 1 kOhm resistor -> GPIO16 (ON light) or GPIO17 (OFF light)
 #     emitter  -> board GND
 #
 # HOW IT MOVES THE VALVE
 #   Close: red on.   Open: green on, then red on (see open_uses_red).
-#   The valve stops itself at each end after about 7 s. Once the position is
+#   The valve stops itself at each end after about 7s. Once the position is
 #   verified, power STAYS ON so the position can be watched live. If the move is
 #   not verified within "Travel Time", power is cut.
 #   With both relays off the valve stays where it is.
@@ -85,7 +85,7 @@ substitutions:
   settle_time: 500ms
 
   # Longest "close" pulse used to read the position after a restart. It ends as
-  # soon as a signal appears, normally after about 0.15 s.
+  # soon as a signal appears, normally after about 0.15s.
   boot_check_time: 750ms
 
 esphome:
@@ -208,7 +208,7 @@ switch:
     internal: true
 
 number:
-  # A full move takes about 7 s, so anything below 8 is treated as 8.
+  # A full move takes about 7s, so anything below 8 is treated as 8.
   # This is how long to wait for the end signal before reporting a failure.
   - platform: template
     id: travel_time

@@ -2,7 +2,7 @@
 
 ESPHome firmware for a motorized main water shut-off valve, with live position feedback in Home Assistant.
 
-- **Valve:** KLD20 BD3O, 24 V DC (Rheem / North Star 7388598)
+- **Valve:** KLD20 BD3O, 24V DC (Rheem / North Star 7388598)
 - **Board:** ESP32_Relay_X4 (ESP32 with 4 relays)
 - **Built with:** ESPHome 2026.12.3, ESP-IDF
 
@@ -16,10 +16,10 @@ ESPHome firmware for a motorized main water shut-off valve, with live position f
 |---|---|
 | Model | KLD20 |
 | Wiring | BD3O |
-| Rated voltage | AC/DC 24 V |
-| Power | 4 W |
+| Rated voltage | AC/DC 24V |
+| Power | 4W |
 | Enclosure | IP67 |
-| Time | 5 s |
+| Time | 5s |
 
 The red line in the window shows the position: as the sticker shows, a horizontal line is open and a vertical line is closed.
 
@@ -27,7 +27,7 @@ The red line in the window shows the position: as the sticker shows, a horizonta
 
 <img src="images/relay-board.jpg" alt="ESP32 relay board with an ESP32-WROOM-32E module, four blue relays, and green screw terminals along the top and bottom" width="500">
 
-ESP32_Relay_X4, with an ESP32-WROOM-32E module and four relays. The 24 V supply goes to the top terminals marked **7-30V** (+) and **GND** (−). The relay terminals are along the bottom, with relay 1 on the left.
+ESP32_Relay_X4, with an ESP32-WROOM-32E module and four relays. The 24V supply goes to the top terminals marked **7-30V** (+) and **GND** (−). The relay terminals are along the bottom, with relay 1 on the left.
 
 ## Parts list
 
@@ -39,14 +39,14 @@ ESP32_Relay_X4, with an ESP32-WROOM-32E module and four relays. The 24 V supply 
 | 24 VDC power supply | [24V Power Adapter Compatible with Shark HP071 & HP072 Series Air Purifiers](https://www.amazon.com/dp/B0HH8YB672) |
 | DC input jack | [5.5 x 2.1mm DC Power Jack, Threaded Female Panel Mount, with Cover Cap, 6 sets (OLA012)](https://www.amazon.com/dp/B0D9B7WR23) |
 | 2 transistors, for the button lights | 2N2222 NPN |
-| 2 resistors, for the button lights | 1 kΩ, 1/4 W |
+| 2 resistors, for the button lights | 1 kΩ, 1/4W |
 
 ## How it works
 
 - **Power stays on at both ends.** The valve's position signals only exist while it has power, so the firmware holds power after a verified move and watches the position live.
 - **It never fights the manual knob.** If the position signal is lost, power is cut at once.
 - **Nothing moves while the position is unknown.** After a hand-turned knob or a failed move, normal Open and Close are refused until someone presses a **Regain Electronic Control** button or a panel button.
-- **After a restart** it gives one "close" pulse of at most 0.75 s to read the position. If the valve is fully open or closed, it holds that end. If it is partway, power is cut.
+- **After a restart** it gives one "close" pulse of at most 0.75s to read the position. If the valve is fully open or closed, it holds that end. If it is partway, power is cut.
 - **Cycles** counts completed moves over the valve's life. It is kept through restarts and firmware updates.
 
 ## Valve connector pinout
@@ -57,9 +57,9 @@ The valve's cable ends in a **6-pin JST XH 2.54 mm female** connector. Pin 1 is 
 
 | Pin | Wire | Function | Connects to |
 |---|---|---|---|
-| 1 | Pink | +24 V power (closes the valve on its own) | Relay 1 NO |
-| 2 | Green | Open command (+24 V, along with pink) | Relay 2 NO |
-| 3 | Black | 24 V − | 24 V − |
+| 1 | Pink | +24V power (closes the valve on its own) | Relay 1 NO |
+| 2 | Green | Open command (+24V, along with pink) | Relay 2 NO |
+| 3 | Black | 24V − | 24V − |
 | 4 | Yellow | Closed signal: joins brown when fully closed | GPIO19 |
 | 5 | Brown | Signal common | Board GND |
 | 6 | Blue | Open signal: joins brown when fully open | GPIO21 |
@@ -72,8 +72,8 @@ This is the order on one 7388598 valve, so check the wire colors on yours before
 
 | From | To |
 |---|---|
-| 24 V + | Board DC input +, and through a 1 A fuse to Relay 1 COM and Relay 2 COM |
-| 24 V − | Board DC input −, and valve black |
+| 24V + | Board DC input +, and through a 1 A fuse to Relay 1 COM and Relay 2 COM |
+| 24V − | Board DC input −, and valve black |
 | Relay 1 NO | Valve pink (power; closes the valve on its own) |
 | Relay 2 NO | Valve green (open command) |
 | Valve brown | Board GND (signal common) |
@@ -84,14 +84,14 @@ Optional panel:
 
 | Part | Connect to |
 |---|---|
-| WATER ON button (hold 2 s) | GPIO18 and GND |
+| WATER ON button (hold 2s) | GPIO18 and GND |
 | WATER OFF button | GPIO22 and GND |
 
-The button lights run on 12-24 V, so the ESP32 switches each one through a transistor:
+The button lights run on 12-24V, so the ESP32 switches each one through a transistor:
 
 | Connection | Green light (WATER ON) | Red light (WATER OFF) |
 |---|---|---|
-| Light + | 24 V +, after the 1 A fuse | 24 V +, after the 1 A fuse |
+| Light + | 24V +, after the 1 A fuse | 24V +, after the 1 A fuse |
 | Light − | Collector of transistor 1 | Collector of transistor 2 |
 | Transistor base | GPIO16, through a 1 kΩ resistor | GPIO17, through a 1 kΩ resistor |
 | Transistor emitter | Board GND | Board GND |
@@ -120,7 +120,7 @@ Later updates can go over Wi-Fi with the same command.
 | Problem | OK, or why control was lost (below) |
 | Regain Electronic Control - Open / Close | Take back control and move to that end |
 | Cycles | Completed moves over the valve's life |
-| Travel Time | How long to wait for the end signal (8 to 20 s) |
+| Travel Time | How long to wait for the end signal (8 to 20s) |
 | Online, Uptime, RSSI, IP Address, MAC Address, ESP Temperature, Firmware Version | Board status |
 
 **Problem** can read: OK, Checking position, Unknown position, Manually moved from open, Manually moved from closed, Failed to open, Failed to close, Regaining electronic control.
