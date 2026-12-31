@@ -28,9 +28,9 @@ ESPHome firmware for a motorized main water shut-off valve, with live position f
   <a href="images/valve-connector-caps.svg?raw=true"><img src="images/valve-connector-caps.svg" alt="Valve connector pinout: pin 1, at the notched end, is pink, then green, black, yellow, brown and blue" width="56.76%"></a>
 </p>
 
-This is a motor-operated valve, so if the power fails it stays in its last position. Internal limit switches cut power to the motor at each end, which makes it safe to leave power applied all the time. The open and closed signals from those switches only work while the valve has power.
+The KLD20 is a 24V motor-operated valve that fails in place: on loss of power, it holds its last position. Internal limit switches cut motor current at the end of travel, so the valve can stay energized continuously. Open and closed feedback comes from these switches and is only available while the valve is powered.
 
-The red line in the window shows the position: as the sticker shows, a horizontal line is open and a vertical line is closed.
+The position window shows the valve state without power: a horizontal red line is open, a vertical red line is closed.
 
 ## The board
 
