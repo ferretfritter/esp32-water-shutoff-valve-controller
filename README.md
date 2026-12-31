@@ -24,8 +24,8 @@ ESPHome firmware for a motorized main water shut-off valve, with live position f
 ## The valve
 
 <p>
-  <img src="images/valve-kld20-full.png" alt="Top of the blue KLD20 valve actuator, showing the rating label, the position window with its red line, and the manual knob" width="40%">
-  <img src="images/valve-connector.svg" alt="Valve connector pinout: pin 1, at the notched end, is pink, then green, black, yellow, brown and blue" width="56%">
+  <img src="images/valve-kld20-full.png" alt="Top of the blue KLD20 valve actuator, showing the rating label, the position window with its red line, and the manual knob" width="41%">
+  <img src="images/valve-connector-full.svg" alt="Valve connector pinout: pin 1, at the notched end, is pink, then green, black, yellow, brown and blue" width="56.76%">
 </p>
 
 This is a motor-operated valve, so if the power fails it stays in its last position. Internal limit switches cut power to the motor at each end, which makes it safe to leave power applied all the time. The open and closed signals from those switches only work while the valve has power.
