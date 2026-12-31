@@ -2,7 +2,7 @@
 
 ESPHome firmware for a motorized main water shut-off valve, with live position feedback in Home Assistant.
 
-- **Valve:** KLD20S BD3O, 24 V DC (Rheem / North Star 7388598)
+- **Valve:** KLD20 BD3O, 24 V DC (Rheem / North Star 7388598)
 - **Board:** ESP32_Relay_X4 (ESP32 with 4 relays)
 - **Built with:** ESPHome 2026.12.3, ESP-IDF
 
@@ -22,6 +22,12 @@ ESPHome firmware for a motorized main water shut-off valve, with live position f
 | Time | 5 s |
 
 The red line in the window shows the position: as the sticker shows, a horizontal line is open and a vertical line is closed.
+
+## The board
+
+<img src="images/relay-board.jpg" alt="ESP32 relay board with an ESP32-WROOM-32E module, four blue relays, and green screw terminals along the top and bottom" width="500">
+
+ESP32_Relay_X4, with an ESP32-WROOM-32E module and four relays. The 24 V supply goes to the top terminals marked **7-30V** (+) and **GND** (−). The relay terminals are along the bottom, with relay 1 on the left.
 
 ## How it works
 
