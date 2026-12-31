@@ -16,7 +16,7 @@ ESPHome firmware for a motorized main water shut-off valve, with live position f
 | ESP32 development board | [AC/DC Power Supply ESP32 Development Board, 4-Channel 5V Relay Module, 32E, AC 90-250V / DC 7-30V](https://www.amazon.com/dp/B0DCZ549VQ) |
 | Green button (Open) | [16mm Thin Momentary Push Button Switch, 12V-24V DC, IP67, 50mA, Green, 3-pack](https://www.amazon.com/dp/B0HM33FK84) |
 | Red button (Closed) | [16mm Thin Momentary Push Button Switch, 12V-24V DC, IP67, 50mA, Red, 3-pack](https://www.amazon.com/dp/B0HM32BQZ8) |
-| 24 VDC power supply | [24V Power Adapter Compatible with Shark HP071 & HP072 Series Air Purifiers](https://www.amazon.com/dp/B0HH8YB672) |
+| 24VDC power supply | [24V Power Adapter Compatible with Shark HP071 & HP072 Series Air Purifiers](https://www.amazon.com/dp/B0HH8YB672) |
 | DC input jack | [5.5 x 2.1mm DC Power Jack, Threaded Female Panel Mount, with Cover Cap, 6 sets (OLA012)](https://www.amazon.com/dp/B0D9B7WR23) |
 | 2 transistors, for the button lights | 2N3904 NPN |
 | 2 resistors, for the button lights | 1 kΩ, 1/4W |
