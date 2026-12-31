@@ -97,6 +97,17 @@ The button lights run on 12-24V, so the ESP32 switches each one through a transi
 
 2N3904 legs, with the flat side facing you and the legs pointing down, left to right: emitter, base, collector.
 
+### Switch Control
+
+| To | Do this |
+|---|---|
+| Open the valve | Hold the open switch until the valve starts to move, about 2s |
+| Close the valve | Press the close switch once |
+| Regain control after manual operation | Same as above, for the position you want |
+| Reset Wi-Fi | Hold both switches for 10s, until both lights turn solid |
+
+A Wi-Fi reset makes the board forget its network and restart with its setup hotspot. The valve does not move while both switches are held, and the Cycles count is kept. To enter the new network, see [Wi-Fi setup](#wi-fi-setup).
+
 What the lights show:
 
 | Light | Meaning |
@@ -115,9 +126,20 @@ What the lights show:
    esphome run water-shutoff-valve.yaml
    ```
 
-3. Add the device in Home Assistant when it is discovered.
+3. Connect the board to your Wi-Fi (see below).
+4. Add the device in Home Assistant when it is discovered.
 
-Later updates can go over Wi-Fi with the same command.
+Later updates can go over Wi-Fi with the same command, and keep the saved network.
+
+### Wi-Fi setup
+
+Used for a new board and after a Wi-Fi reset:
+
+1. On a phone or computer, join the hotspot **Water Valve Fallback**. The password is `valve_ap_password` from your `secrets.yaml`.
+2. The setup page should open by itself. If not, go to `http://192.168.4.1`.
+3. Choose your network and enter its password.
+
+The hotspot also appears if the board cannot reach its saved network.
 
 ## Home Assistant entities
 
@@ -152,4 +174,4 @@ Your entity ID may differ. Check afterwards that **Position** reads `Closed`.
 
 Tested on the real valve, without water connected: opening and closing, restarts while open, closed and partway, turning the knob while held open, and holding power for 3 minutes at each end.
 
-Not tested yet: the panel buttons and lights, holding power for hours, and operation under water pressure.
+Not tested yet: the panel buttons and lights, the Wi-Fi reset on the real board, holding power for hours, and operation under water pressure.

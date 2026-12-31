@@ -54,6 +54,18 @@
 #   An automation that must always work (a leak) has to press
 #   "Regain Electronic Control - Close" instead of closing the valve entity.
 #
+# PANEL SWITCHES
+#   Open:  hold WATER ON until the valve starts to move (on_hold_time)
+#   Close: press WATER OFF once
+#   Both also regain control when the position is unknown.
+#   Wi-Fi reset: hold both for wifi_reset_time. The valve does not move while both
+#   are held. Both lights turn solid, the saved Wi-Fi is forgotten and the board
+#   restarts with its setup hotspot. Cycles and Travel Time are kept.
+#
+# WI-FI
+#   The network is not in this file. It is entered through the setup hotspot and
+#   stored on the board, so it survives firmware updates and can be reset.
+#
 # PANEL LIGHTS
 #   Solid = verified and powered
 #   Breathing = moving (that direction's light), or both while the position is
@@ -78,6 +90,7 @@ substitutions:
   led_green_pin: GPIO16
   led_red_pin: GPIO17
   on_hold_time: 2s           # how long WATER ON must be held
+  wifi_reset_time: 10s       # how long both must be held to reset Wi-Fi
 
   # "true"  = red AND green on to open (KLD's BD3 diagram)
   # "false" = green only to open (use this if the bench test shows it is needed)
@@ -131,9 +144,7 @@ ota:
     password: !secret valve_ota_password
 
 wifi:
-  ssid: !secret wifi_ssid
-  password: !secret wifi_password
-  reboot_timeout: 0s
+  reboot_timeout: 0s   # no ssid here on purpose: see WI-FI at the top
   ap:
     ssid: "Water Valve Fallback"
     password: !secret valve_ap_password
@@ -182,6 +193,10 @@ globals:
     type: bool
     restore_value: false
     initial_value: 'false'
+  - id: off_pressed_at     # when WATER OFF was last pressed
+    type: uint32_t
+    restore_value: false
+    initial_value: '0'
   - id: confirmed          # did the signal wires confirm the position?
     type: bool
     restore_value: false
@@ -273,10 +288,13 @@ binary_sensor:
         pullup: true
       inverted: true
     filters:
-      - delayed_on: ${on_hold_time}
+      - delayed_on_off: 30ms
     on_press:
-      - script.execute: regain_control
-      - valve.open: water_valve
+      - script.execute: open_hold
+      - script.execute: wifi_reset_hold
+    on_release:
+      - script.stop: open_hold
+      - script.stop: wifi_reset_hold
 
   - platform: gpio
     id: button_off
@@ -288,10 +306,21 @@ binary_sensor:
         pullup: true
       inverted: true
     filters:
-      - delayed_on: 30ms
+      - delayed_on_off: 30ms
     on_press:
-      - script.execute: regain_control
-      - valve.close: water_valve
+      - script.stop: open_hold
+      - script.execute: close_press
+      - script.execute: wifi_reset_hold
+    on_release:
+      - script.stop: wifi_reset_hold
+      # A short press always closes, even if WATER ON is stuck down.
+      - if:
+          condition:
+            lambda: 'return id(button_on).state && millis() - id(off_pressed_at) < 1000;'
+          then:
+            - script.stop: close_press
+            - script.execute: regain_control
+            - valve.close: water_valve
 
   - platform: status
     name: "Online"
@@ -370,7 +399,9 @@ interval:
           const float breath = 0.02f + 0.98f * powf(wave, 2.2f);   // even to the eye
 
           float green = 0.0f, red = 0.0f;
-          if (is_moving) {
+          if (id(wifi_reset).is_running()) {
+            green = red = 1.0f;
+          } else if (is_moving) {
             (id(target_open) ? green : red) = breath;
           } else if (checking) {
             green = red = breath;
@@ -452,6 +483,63 @@ valve:
 # Logic
 # -----------------------------------------------------------------------------
 script:
+  # --- Panel switches ---
+  - id: open_hold
+    mode: restart
+    then:
+      - delay: ${on_hold_time}
+      - if:
+          condition:
+            lambda: 'return id(button_on).state && !id(button_off).state;'
+          then:
+            - script.execute: regain_control
+            - valve.open: water_valve
+
+  # Waits a moment, so pressing both together does not close the valve.
+  - id: close_press
+    mode: restart
+    then:
+      - lambda: 'id(off_pressed_at) = millis();'
+      - delay: 300ms
+      - if:
+          condition:
+            lambda: 'return !id(button_on).state;'
+          then:
+            - script.execute: regain_control
+            - valve.close: water_valve
+
+  # Stopped as soon as either switch is released.
+  - id: wifi_reset_hold
+    mode: restart
+    then:
+      - if:
+          condition:
+            lambda: 'return id(button_on).state && id(button_off).state;'
+          then:
+            - delay: ${wifi_reset_time}
+            - script.execute: wifi_reset
+
+  - id: wifi_reset
+    mode: single
+    then:
+      - logger.log:
+          level: WARN
+          format: "Wi-Fi reset: forgetting the network and restarting"
+      - wait_until:                 # never restart in the middle of a move
+          condition:
+            not:
+              script.is_running: move_valve
+      - delay: 2s                   # both lights solid, as confirmation
+      - lambda: |-
+          // Replaces only ESPHome's saved network (its key when no ssid is in the
+          // YAML) with a value it does not accept. A factory reset would also
+          // erase Cycles.
+          uint8_t none = 0;
+          auto saved = global_preferences->make_preference<uint8_t>(88491487UL, true);
+          saved.save(&none);
+          global_preferences->sync();
+          App.safe_reboot();
+
   # Run by the Regain buttons and the panel buttons, just before their move.
   - id: regain_control
     mode: single
