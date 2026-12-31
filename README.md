@@ -2,7 +2,7 @@
 
 ESPHome firmware for a motorized main water shut-off valve, with live position feedback in Home Assistant.
 
-- **Valve:** KLD20 BD3O, 24V DC (Rheem / North Star 7388598)
+- **Valve:** KLD20 BD3O, 24V DC (Rheem part number 7388598)
 - **Board:** ESP32_Relay_X4 (ESP32 with 4 relays)
 - **Built with:** ESPHome 2026.12.3, ESP-IDF
 
@@ -33,6 +33,7 @@ ESP32_Relay_X4, with an ESP32-WROOM-32E module and four relays. The 24V supply g
 
 | Part | Product used |
 |---|---|
+| Motorized water shutoff valve | Rheem part number 7388598 |
 | ESP32 development board | [AC/DC Power Supply ESP32 Development Board, 4-Channel 5V Relay Module, 32E, AC 90-250V / DC 7-30V](https://www.amazon.com/dp/B0DCZ549VQ) |
 | Green button (Open) | [16mm Thin Momentary Push Button Switch, 12V-24V DC, IP67, 50mA, Green, 3-pack](https://www.amazon.com/dp/B0HM33FK84) |
 | Red button (Closed) | [16mm Thin Momentary Push Button Switch, 12V-24V DC, IP67, 50mA, Red, 3-pack](https://www.amazon.com/dp/B0HM32BQZ8) |
@@ -66,7 +67,7 @@ The valve's cable ends in a **6-pin JST XH 2.54 mm female** connector. Pin 1 is 
 
 The signals only work while the valve has power.
 
-This is the order on one 7388598 valve, so check the wire colors on yours before applying power. The firmware calls the pink wire "red".
+This is the order on one Rheem 7388598 valve, so check the wire colors on yours before applying power. The firmware calls the pink wire "red".
 
 ## Wiring
 

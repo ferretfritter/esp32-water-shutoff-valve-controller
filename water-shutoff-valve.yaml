@@ -1,5 +1,5 @@
 # =============================================================================
-# Main water shut-off valve - KLD20 BD3O (Rheem / North Star 7388598), 24V DC
+# Main water shut-off valve - KLD20 BD3O (Rheem part number 7388598), 24V DC
 # Board: ESP32_Relay_X4 (relays on GPIO32 / 33 / 25 / 26, LED on GPIO23)
 #
 # VALVE CONNECTOR (6-pin JST XH 2.54 mm, female; the small notch marks pin 1)
