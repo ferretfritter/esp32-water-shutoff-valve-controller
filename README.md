@@ -12,7 +12,7 @@ ESPHome firmware for a motorized main water shut-off valve, with live position f
 
 | Part | Product used |
 |---|---|
-| Water Shutoff Valve | Rheem #7388598 \| KLD20, Wiring BD3O |
+| Water Shutoff Valve | [Rheem #7388598 \| KLD20, Wiring BD3O](https://www.homedepot.com/p/Rheem-Preferred-Series-Remote-Water-Shut-Off-Valve-7388598/316362390) |
 | ESP32 Board | [ACEIRMC ESP32 4-Way Channel 5V Relay Module](https://www.amazon.com/dp/B0DCZ549VQ) |
 | Open Switch | [16mm Thin Momentary Push Button Switch, 12V-24V DC, IP67, 50mA, Green, 3-pack](https://www.amazon.com/dp/B0HM33FK84) |
 | Close Switch | [16mm Thin Momentary Push Button Switch, 12V-24V DC, IP67, 50mA, Red, 3-pack](https://www.amazon.com/dp/B0HM32BQZ8) |
