@@ -8,6 +8,19 @@ ESPHome firmware for a motorized main water shut-off valve, with live position f
 
 > **Use at your own risk.** This is a personal project, not a certified safety device. Test it with your own valve before you connect it to a water supply, and keep a manual shutoff within reach.
 
+## Parts list
+
+| Part | Product used |
+|---|---|
+| Motorized water shutoff valve | Rheem part number 7388598 |
+| ESP32 development board | [AC/DC Power Supply ESP32 Development Board, 4-Channel 5V Relay Module, 32E, AC 90-250V / DC 7-30V](https://www.amazon.com/dp/B0DCZ549VQ) |
+| Green button (Open) | [16mm Thin Momentary Push Button Switch, 12V-24V DC, IP67, 50mA, Green, 3-pack](https://www.amazon.com/dp/B0HM33FK84) |
+| Red button (Closed) | [16mm Thin Momentary Push Button Switch, 12V-24V DC, IP67, 50mA, Red, 3-pack](https://www.amazon.com/dp/B0HM32BQZ8) |
+| 24 VDC power supply | [24V Power Adapter Compatible with Shark HP071 & HP072 Series Air Purifiers](https://www.amazon.com/dp/B0HH8YB672) |
+| DC input jack | [5.5 x 2.1mm DC Power Jack, Threaded Female Panel Mount, with Cover Cap, 6 sets (OLA012)](https://www.amazon.com/dp/B0D9B7WR23) |
+| 2 transistors, for the button lights | 2N3904 NPN |
+| 2 resistors, for the button lights | 1 kΩ, 1/4W |
+
 ## The valve
 
 <img src="images/valve-kld20.jpg" alt="Top of the blue KLD20 valve actuator, showing the rating label, the position window with its red line, and the manual knob" width="300">
@@ -28,19 +41,6 @@ The red line in the window shows the position: as the sticker shows, a horizonta
 <img src="images/relay-board.jpg" alt="ESP32 relay board with an ESP32-WROOM-32E module, four blue relays, and green screw terminals along the top and bottom" width="500">
 
 ESP32_Relay_X4, with an ESP32-WROOM-32E module and four relays. The 24V supply goes to the top terminals marked **7-30V** (+) and **GND** (−). The relay terminals are along the bottom, with relay 1 on the left.
-
-## Parts list
-
-| Part | Product used |
-|---|---|
-| Motorized water shutoff valve | Rheem part number 7388598 |
-| ESP32 development board | [AC/DC Power Supply ESP32 Development Board, 4-Channel 5V Relay Module, 32E, AC 90-250V / DC 7-30V](https://www.amazon.com/dp/B0DCZ549VQ) |
-| Green button (Open) | [16mm Thin Momentary Push Button Switch, 12V-24V DC, IP67, 50mA, Green, 3-pack](https://www.amazon.com/dp/B0HM33FK84) |
-| Red button (Closed) | [16mm Thin Momentary Push Button Switch, 12V-24V DC, IP67, 50mA, Red, 3-pack](https://www.amazon.com/dp/B0HM32BQZ8) |
-| 24 VDC power supply | [24V Power Adapter Compatible with Shark HP071 & HP072 Series Air Purifiers](https://www.amazon.com/dp/B0HH8YB672) |
-| DC input jack | [5.5 x 2.1mm DC Power Jack, Threaded Female Panel Mount, with Cover Cap, 6 sets (OLA012)](https://www.amazon.com/dp/B0D9B7WR23) |
-| 2 transistors, for the button lights | 2N3904 NPN |
-| 2 resistors, for the button lights | 1 kΩ, 1/4W |
 
 ## How it works
 
