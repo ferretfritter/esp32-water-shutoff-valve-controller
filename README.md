@@ -135,11 +135,11 @@ Later updates can go over Wi-Fi with the same command, and keep the saved networ
 
 Used for a new board and after a Wi-Fi reset:
 
-1. On a phone or computer, join the hotspot **Water Valve Fallback**. The password is `valve_ap_password` from your `secrets.yaml`.
+1. On a phone or computer, join the hotspot **Water Valve Fallback**. It has no password.
 2. The setup page should open by itself. If not, go to `http://192.168.4.1`.
 3. Choose your network and enter its password.
 
-The hotspot also appears if the board cannot reach its saved network.
+The hotspot also appears if the board cannot reach its saved network. In that case it is protected with `valve_ap_password` from your `secrets.yaml`.
 
 ## Home Assistant entities
 
