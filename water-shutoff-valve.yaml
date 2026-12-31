@@ -23,8 +23,12 @@
 #   Valve YELLOW -> GPIO19           (joins brown when fully closed)
 #
 #   Panel (optional; everything works without it):
-#   WATER ON button  -> GPIO18 and GND     its LED -> GPIO16 and GND
-#   WATER OFF button -> GPIO22 and GND     its LED -> GPIO17 and GND
+#   WATER ON button  -> GPIO18 and GND
+#   WATER OFF button -> GPIO22 and GND
+#   Button lights (12-24 V), each through a 2N2222 NPN transistor:
+#     light +  -> 24 V + after the 1 A fuse      light - -> collector
+#     base     -> 1 kOhm resistor -> GPIO16 (ON light) or GPIO17 (OFF light)
+#     emitter  -> board GND
 #
 # HOW IT MOVES THE VALVE
 #   Close: red on.   Open: green on, then red on (see open_uses_red).

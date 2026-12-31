@@ -37,6 +37,8 @@ ESP32_Relay_X4, with an ESP32-WROOM-32E module and four relays. The 24 V supply 
 | Green button (Open) | [16mm Thin Momentary Push Button Switch, 12V-24V DC, IP67, 50mA, Green, 3-pack](https://www.amazon.com/dp/B0HM33FK84) |
 | Red button (Closed) | [16mm Thin Momentary Push Button Switch, 12V-24V DC, IP67, 50mA, Red, 3-pack](https://www.amazon.com/dp/B0HM32BQZ8) |
 | 24 VDC power supply | [24V Power Adapter Compatible with Shark HP071 & HP072 Series Air Purifiers](https://www.amazon.com/dp/B0HH8YB672) |
+| 2 transistors, for the button lights | 2N2222 NPN |
+| 2 resistors, for the button lights | 1 kΩ, 1/4 W |
 
 ## How it works
 
@@ -83,8 +85,17 @@ Optional panel:
 |---|---|
 | WATER ON button (hold 2 s) | GPIO18 and GND |
 | WATER OFF button | GPIO22 and GND |
-| WATER ON light | GPIO16 and GND |
-| WATER OFF light | GPIO17 and GND |
+
+The button lights run on 12-24 V, so the ESP32 switches each one through a transistor:
+
+| Connection | Green light (WATER ON) | Red light (WATER OFF) |
+|---|---|---|
+| Light + | 24 V +, after the 1 A fuse | 24 V +, after the 1 A fuse |
+| Light − | Collector of transistor 1 | Collector of transistor 2 |
+| Transistor base | GPIO16, through a 1 kΩ resistor | GPIO17, through a 1 kΩ resistor |
+| Transistor emitter | Board GND | Board GND |
+
+The order of a 2N2222's legs varies by manufacturer, so check its datasheet.
 
 ## Install
 
