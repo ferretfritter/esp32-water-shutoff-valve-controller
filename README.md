@@ -28,11 +28,11 @@ ESPHome firmware for a motorized main water shut-off valve, with live position f
   <a href="images/valve-connector-caps.svg?raw=true"><img src="images/valve-connector-caps.svg" alt="Valve connector pinout: pin 1, at the notched end, is pink, then green, black, yellow, brown and blue" width="56.76%"></a>
 </p>
 
-The KLD20 is a 24V motor-operated valve that fails in place: on loss of power, it holds its last position. Internal limit switches cut motor current at the end of travel, so the valve can stay energized continuously.
+The KLD20 is a 24V motor-operated valve that holds its last position if power is lost. The valve should be energized continuously. Internal circuitry requires power to provide Open Signal or Closed Signal continuity with Signal Common. Internal limit switches cut motor current at the end of travel so there is no risk of damage to the motor.
 
-Position feedback also comes from the limit switches and is only available while the valve is powered. When a switch closes at the end of travel, it provides continuity between Signal Common (brown) and the matching signal wire: Open Signal (blue) when fully open, or Closed Signal (yellow) when fully closed.
+When a switch closes at the end of travel, it provides continuity between Signal Common (brown) and the matching signal wire: Open Signal (blue) when fully open, or Closed Signal (yellow) when fully closed.
 
-The position window shows the valve state without power: a horizontal red line is open, a vertical red line is closed.
+The position window shows the valve state: a horizontal red line is open, a vertical red line is closed.
 
 If power is lost, the valve can be operated manually by pulling the knob out and rotating it. Full travel is about 25 turns with minimal resistance. The limit switches are electronic only and there are no physical stops, so use the position window to tell when the valve is fully open or closed. After manual operation, the valve must be cycled electronically before the signal outputs work again.
 
