@@ -37,6 +37,7 @@ ESP32_Relay_X4, with an ESP32-WROOM-32E module and four relays. The 24 V supply 
 | Green button (Open) | [16mm Thin Momentary Push Button Switch, 12V-24V DC, IP67, 50mA, Green, 3-pack](https://www.amazon.com/dp/B0HM33FK84) |
 | Red button (Closed) | [16mm Thin Momentary Push Button Switch, 12V-24V DC, IP67, 50mA, Red, 3-pack](https://www.amazon.com/dp/B0HM32BQZ8) |
 | 24 VDC power supply | [24V Power Adapter Compatible with Shark HP071 & HP072 Series Air Purifiers](https://www.amazon.com/dp/B0HH8YB672) |
+| DC input jack | [5.5 x 2.1mm DC Power Jack, Threaded Female Panel Mount, with Cover Cap, 6 sets (OLA012)](https://www.amazon.com/dp/B0D9B7WR23) |
 | 2 transistors, for the button lights | 2N2222 NPN |
 | 2 resistors, for the button lights | 1 kΩ, 1/4 W |
 
