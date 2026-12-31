@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" width="900" height="500" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">Valve connector pinout, 6-pin JST XH female</title>
+<desc id="d">Pin 1, at the end with the small notch, is pink. Then 2 green, 3 black, 4 yellow, 5 brown, 6 blue.</desc>
+<rect x="1" y="1" width="898" height="498" rx="14" fill="#ffffff" stroke="#d0d7de" stroke-width="2"/>
+<text x="50" y="44" font-size="22" font-weight="700" fill="#1f2328">Valve connector: 6-pin JST XH, female</text>
+<rect x="117" y="226" width="16" height="96" fill="#f48fb1" stroke="#1f2328" stroke-opacity="0.35"/>
+<rect x="247" y="226" width="16" height="96" fill="#2e9e4f" stroke="#1f2328" stroke-opacity="0.35"/>
+<rect x="377" y="226" width="16" height="96" fill="#1c1c1c" stroke="#1f2328" stroke-opacity="0.35"/>
+<rect x="507" y="226" width="16" height="96" fill="#f2c200" stroke="#1f2328" stroke-opacity="0.35"/>
+<rect x="637" y="226" width="16" height="96" fill="#7b4a2b" stroke="#1f2328" stroke-opacity="0.35"/>
+<rect x="767" y="226" width="16" height="96" fill="#1f6fd1" stroke="#1f2328" stroke-opacity="0.35"/>
+<path d="M58 120 H111 V136 H139 V120 H842 Q850 120 850 128 V222 Q850 230 842 230 H58 Q50 230 50 222 V128 Q50 120 58 120 Z" fill="#f3efe4" stroke="#57534a" stroke-width="3" stroke-linejoin="round"/>
+<path d="M125 98 V126" stroke="#c62828" stroke-width="3"/><path d="M118 117 L125 129 L132 117 Z" fill="#c62828"/>
+<text x="111" y="88" font-size="17" font-weight="700" fill="#c62828">Small notch = pin 1</text>
+<rect x="102" y="154" width="46" height="46" rx="4" fill="#3a3833"/>
+<text x="125" y="186" font-size="26" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+<text x="125" y="352" font-size="19" font-weight="700" fill="#1f2328" text-anchor="middle">Pink</text>
+<text x="125" y="378" font-size="16" fill="#1f2328" text-anchor="middle">+24 V power</text>
+<text x="125" y="402" font-size="16" fill="#59636e" text-anchor="middle">→ Relay 1 NO</text>
+<rect x="232" y="154" width="46" height="46" rx="4" fill="#3a3833"/>
+<text x="255" y="186" font-size="26" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+<text x="255" y="352" font-size="19" font-weight="700" fill="#1f2328" text-anchor="middle">Green</text>
+<text x="255" y="378" font-size="16" fill="#1f2328" text-anchor="middle">Open command</text>
+<text x="255" y="402" font-size="16" fill="#59636e" text-anchor="middle">→ Relay 2 NO</text>
+<rect x="362" y="154" width="46" height="46" rx="4" fill="#3a3833"/>
+<text x="385" y="186" font-size="26" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+<text x="385" y="352" font-size="19" font-weight="700" fill="#1f2328" text-anchor="middle">Black</text>
+<text x="385" y="378" font-size="16" fill="#1f2328" text-anchor="middle">24 V −</text>
+<text x="385" y="402" font-size="16" fill="#59636e" text-anchor="middle">→ 24 V −</text>
+<rect x="492" y="154" width="46" height="46" rx="4" fill="#3a3833"/>
+<text x="515" y="186" font-size="26" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+<text x="515" y="352" font-size="19" font-weight="700" fill="#1f2328" text-anchor="middle">Yellow</text>
+<text x="515" y="378" font-size="16" fill="#1f2328" text-anchor="middle">Closed signal</text>
+<text x="515" y="402" font-size="16" fill="#59636e" text-anchor="middle">→ GPIO19</text>
+<rect x="622" y="154" width="46" height="46" rx="4" fill="#3a3833"/>
+<text x="645" y="186" font-size="26" font-weight="700" fill="#ffffff" text-anchor="middle">5</text>
+<text x="645" y="352" font-size="19" font-weight="700" fill="#1f2328" text-anchor="middle">Brown</text>
+<text x="645" y="378" font-size="16" fill="#1f2328" text-anchor="middle">Signal common</text>
+<text x="645" y="402" font-size="16" fill="#59636e" text-anchor="middle">→ Board GND</text>
+<rect x="752" y="154" width="46" height="46" rx="4" fill="#3a3833"/>
+<text x="775" y="186" font-size="26" font-weight="700" fill="#ffffff" text-anchor="middle">6</text>
+<text x="775" y="352" font-size="19" font-weight="700" fill="#1f2328" text-anchor="middle">Blue</text>
+<text x="775" y="378" font-size="16" fill="#1f2328" text-anchor="middle">Open signal</text>
+<text x="775" y="402" font-size="16" fill="#59636e" text-anchor="middle">→ GPIO21</text>
+<text x="50" y="456" font-size="16" fill="#59636e">Not to scale. Whichever way you hold the connector, count from the notched end.</text>
+</svg>
