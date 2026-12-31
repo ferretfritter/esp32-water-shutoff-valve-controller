@@ -25,7 +25,7 @@ ESPHome firmware for a motorized main water shut-off valve, with live position f
 
 <p>
   <a href="images/valve-kld20-full.png?raw=true"><img src="images/valve-kld20-full.png" alt="Top of the blue KLD20 valve actuator, showing the rating label, the position window with its red line, and the manual knob" width="41%"></a>
-  <a href="images/valve-connector-wires.svg?raw=true"><img src="images/valve-connector-wires.svg" alt="Valve connector pinout: pin 1, at the notched end, is pink, then green, black, yellow, brown and blue" width="56.76%"></a>
+  <a href="images/valve-connector-jst-xh.svg?raw=true"><img src="images/valve-connector-jst-xh.svg" alt="Valve connector pinout: pin 1, at the notched end, is pink, then green, black, yellow, brown and blue" width="56.76%"></a>
 </p>
 
 This is a motor-operated valve, so if the power fails it stays in its last position. Internal limit switches cut power to the motor at each end, which makes it safe to leave power applied all the time. The open and closed signals from those switches only work while the valve has power.
@@ -48,7 +48,7 @@ ESP32_Relay_X4, with an ESP32-WROOM-32E module and four relays. The 24V supply g
 
 ## Valve connector pinout
 
-The valve's cable ends in a **6-pin JST XH 2.54 mm female** connector. Pin 1 is at the end with the small notch (the circuit 1 mark).
+The valve's cable ends in a **6-pin JST-XH female connector with 2.54mm pitch**. Pin 1 is at the end with the small notch (the circuit 1 mark).
 
 | Pin | Wire | Function | Connects to |
 |---|---|---|---|
