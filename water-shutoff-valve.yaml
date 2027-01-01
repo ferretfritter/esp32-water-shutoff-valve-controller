@@ -51,6 +51,8 @@
 #   This covers a hand-turned knob, a failed move and a restart partway. The valve
 #   is left unpowered, and normal Open and Close are refused. To regain
 #   control, use "Regain Electronic Control" Open or Close, or a panel button.
+#   Regain always does the full move. A normal Open or Close leaves the relays
+#   alone when the valve is already verified at that end.
 #   An automation that must always work (a leak) has to press
 #   "Regain Electronic Control - Close" instead of closing the valve entity.
 #
@@ -366,16 +368,18 @@ button:
     name: "Regain Electronic Control - Open"
     icon: mdi:valve-open
     entity_category: diagnostic
-    on_press:
+    on_press:                     # always does the full move
       - script.execute: regain_control
-      - valve.open: water_valve
+      - lambda: 'id(target_open) = true;'
+      - script.execute: move_valve
   - platform: template
     name: "Regain Electronic Control - Close"
     icon: mdi:valve-closed
     entity_category: diagnostic
-    on_press:
+    on_press:                     # always does the full move
       - script.execute: regain_control
-      - valve.close: water_valve
+      - lambda: 'id(target_open) = false;'
+      - script.execute: move_valve
 
 output:
   - platform: ledc
@@ -493,8 +497,14 @@ valve:
           then:
             - script.execute: refuse_command
           else:
-            - lambda: 'id(target_open) = true;'
-            - script.execute: move_valve
+            - if:
+                condition:          # already verified there: leave the relays alone
+                  lambda: 'return id(holding) && id(target_open) && id(signal_open).state && !id(signal_closed).state;'
+                then:
+                  - lambda: 'id(water_valve).publish_state();'
+                else:
+                  - lambda: 'id(target_open) = true;'
+                  - script.execute: move_valve
     close_action:
       - if:
           condition:
@@ -502,8 +512,14 @@ valve:
           then:
             - script.execute: refuse_command
           else:
-            - lambda: 'id(target_open) = false;'
-            - script.execute: move_valve
+            - if:
+                condition:          # already verified there: leave the relays alone
+                  lambda: 'return id(holding) && !id(target_open) && id(signal_closed).state && !id(signal_open).state;'
+                then:
+                  - lambda: 'id(water_valve).publish_state();'
+                else:
+                  - lambda: 'id(target_open) = false;'
+                  - script.execute: move_valve
 
 # -----------------------------------------------------------------------------
 # Logic

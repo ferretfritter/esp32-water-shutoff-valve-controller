@@ -110,6 +110,8 @@ A Wi-Fi reset makes the board forget its network and restart with its setup hots
 
 If the valve is already in the position you ask for, and the signals confirm it, the relays are not cycled. That switch's light flashes 3 times instead.
 
+Open and Close from Home Assistant or HomeKit also leave the relays alone in that case, without the flashes. The **Regain Electronic Control** buttons always do the full move.
+
 What the lights show:
 
 | Light | Meaning |
